@@ -29,4 +29,8 @@ describe("calculateMode()", () => {
 
     expect(calculateMode(nums)).toEqual(3);
   });
+
+  test("returns NaN when there are no numeric values", () => {
+    expect(calculateMode(["1", null])).toBeNaN();
+  });
 });
