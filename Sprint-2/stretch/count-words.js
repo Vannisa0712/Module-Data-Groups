@@ -26,3 +26,27 @@
 
 3. Order the results to find out which word is the most common in the input
 */
+
+function countWords(text) {
+  if (typeof text !== "string") {
+    throw new TypeError("countWords expects a string");
+  }
+
+  const words = text
+    .toLowerCase()
+    .replace(/\p{P}/gu, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const counts = new Map();
+  for (const word of words) {
+    counts.set(word, (counts.get(word) || 0) + 1);
+  }
+
+  return Object.fromEntries(
+    [...counts].sort(([, countA], [, countB]) => countB - countA),
+  );
+}
+
+module.exports = countWords;
