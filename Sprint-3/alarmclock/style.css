@@ -1,3 +1,11 @@
+body {
+  transition: background-color 200ms ease;
+}
+
+body.alarm-active {
+  background-color: #ffb3b3;
+}
+
 .centre {
   position: fixed;
   top: 50%;

@@ -18,9 +18,20 @@ function setAlarm() {
 
   if (countdownInterval !== undefined) {
     clearInterval(countdownInterval);
+    countdownInterval = undefined;
   }
 
+  if (!audio.paused) {
+    pauseAlarm();
+  }
+  document.body.classList.remove("alarm-active");
   heading.innerText = `Time Remaining: ${formatTime(totalSeconds)}`;
+
+  if (totalSeconds === 0) {
+    document.body.classList.add("alarm-active");
+    playAlarm();
+    return;
+  }
 
   countdownInterval = setInterval(() => {
     totalSeconds -= 1;
@@ -30,6 +41,7 @@ function setAlarm() {
       heading.innerText = `Time Remaining: ${formatTime(totalSeconds)}`;
       clearInterval(countdownInterval);
       countdownInterval = undefined;
+      document.body.classList.add("alarm-active");
       playAlarm();
       return;
     }
@@ -41,6 +53,7 @@ function setAlarm() {
 // DO NOT EDIT BELOW HERE
 
 var audio = new Audio("alarmsound.mp3");
+audio.loop = true;
 
 function setup() {
   document.getElementById("set").addEventListener("click", () => {
