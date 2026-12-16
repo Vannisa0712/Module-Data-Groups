@@ -1,1 +1,40 @@
-/** Write your CSS in here **/
+#quote {
+  max-width: 40rem;
+  margin: 2rem 0 1rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #2563eb;
+  border-radius: 0.25rem;
+  background-color: #f8fafc;
+  color: #1f2937;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+#author {
+  margin: 0 0 1.5rem;
+  color: #1d4ed8;
+  font-weight: 600;
+  text-align: right;
+}
+
+#new-quote {
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: #2563eb;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+#new-quote:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+#new-quote:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
