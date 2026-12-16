@@ -490,4 +490,23 @@ const quotes = [
   },
 ];
 
-// call pickFromArray with the quotes array to check you get a random quote
+const quoteElement = document.querySelector("#quote");
+const authorElement = document.querySelector("#author");
+const newQuoteButton = document.querySelector("#new-quote");
+
+let currentQuoteIndex;
+
+function displayRandomQuote() {
+  let nextQuoteIndex = Math.floor(Math.random() * quotes.length);
+
+  if (nextQuoteIndex === currentQuoteIndex && quotes.length > 1) {
+    nextQuoteIndex = (nextQuoteIndex + 1) % quotes.length;
+  }
+
+  currentQuoteIndex = nextQuoteIndex;
+  quoteElement.textContent = quotes[currentQuoteIndex].quote;
+  authorElement.textContent = quotes[currentQuoteIndex].author;
+}
+
+newQuoteButton.addEventListener("click", displayRandomQuote);
+displayRandomQuote();
